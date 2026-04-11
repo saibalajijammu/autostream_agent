@@ -26,6 +26,8 @@ if "processing" not in st.session_state:
 
 # ---------------- UI ----------------
 st.title("🤖 AutoStream AI Assistant")
+st.markdown("A SaaS product that provides automated video editing tools for content creators")
+
 
 # Show chat history
 for msg in st.session_state.messages:
