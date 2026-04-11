@@ -10,7 +10,7 @@ import time
 st.set_page_config(
     page_title="AutoStream Agent", 
     page_icon="🤖", 
-    layout="centered"  # This creates the narrow, phone-like column
+    layout="centered"  
 )
 st.markdown("""
 <style>
@@ -79,7 +79,6 @@ st.markdown("""
     max-width: 800px;
     margin: 20px auto;
 }
-/* Container for icon and bubble */
 .message-row {
     display: flex;
     align-items: flex-end; /* Aligns icon with the bottom of the bubble */
@@ -125,7 +124,7 @@ st.title("🤖 AutoStream AI Assistant")
 st.markdown("A SaaS product that provides automated video editing tools for content creators")
 
 
-# Show chat history
+
 # Show chat history
 for msg in st.session_state.messages:
     if msg["role"] == "user":
@@ -143,7 +142,7 @@ for msg in st.session_state.messages:
             </div>
         ''', unsafe_allow_html=True)
 
-# Show loading animation if processing
+
 # Show loading animation if processing
 if st.session_state.processing:
     st.markdown('''
@@ -212,7 +211,7 @@ User question: {user}
 
             bot_reply = ask_gemini(prompt)
 
-    # 🔹 LEAD COLLECTION FLOW
+    #  LEAD COLLECTION FLOW
     else:
         if st.session_state.step == 1:
             memory.name = user.strip()
@@ -230,7 +229,7 @@ User question: {user}
         elif st.session_state.step == 3:
             memory.platform = user.strip()
 
-            # ✅ MOCK API CALL (FINAL REQUIREMENT)
+            # MOCK API CALL (FINAL REQUIREMENT)
             mock_lead_capture(
                 memory.name,
                 memory.email,
