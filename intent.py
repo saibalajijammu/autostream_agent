@@ -16,7 +16,7 @@ Answer:
 
     response = ask_gemini(prompt)
 
-    # ✅ CLEAN OUTPUT
+    #  CLEAN OUTPUT
     response = response.lower().strip()
 
     if "greeting" in response:
@@ -26,4 +26,4 @@ Answer:
     elif "inquiry" in response:
         return "inquiry"
     else:
-        return "inquiry"  # fallback
+        return "inquiry"  
