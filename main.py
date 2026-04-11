@@ -18,7 +18,7 @@ while True:
     intent = detect_intent(user)
     print(f"(Intent: {intent})")
 
-    # 🔹 NORMAL FLOW
+    #  NORMAL FLOW
     if not collecting:
 
         # ONLY trigger lead flow on HIGH INTENT
@@ -43,7 +43,7 @@ while True:
         response = ask_gemini(prompt)
         print("Bot:", response)
 
-    # 🔹 LEAD COLLECTION FLOW
+    #  LEAD COLLECTION FLOW
     else:
         if step == 1:
             memory.name = user
@@ -58,7 +58,7 @@ while True:
         elif step == 3:
             memory.platform = user
 
-            # ✅ STRICT RULE: ONLY AFTER ALL 3 VALUES
+            
             if memory.is_complete():
                 mock_lead_capture(
                     memory.name,
@@ -77,7 +77,6 @@ import sqlite3
 
 if st.sidebar.checkbox("Show Captured Leads"):
     conn = sqlite3.connect('autostream_leads.db')
-    # Use Pandas to read the SQL table into a dataframe
     df = pd.read_sql_query("SELECT * FROM leads", conn)
     st.dataframe(df)
     conn.close()
